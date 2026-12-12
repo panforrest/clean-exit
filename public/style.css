@@ -1,0 +1,7 @@
+body { font: 16px/1.4 system-ui, sans-serif; margin: 0; background: #fafafa; color: #111; }
+main { max-width: 480px; margin: 0 auto; padding: 1rem; }
+.tag { color: #555; }
+.btn { display: block; text-align: center; padding: 1rem; background: #111; color: #fff; border-radius: 12px; cursor: pointer; }
+#thumbs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 1rem; }
+#thumbs img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 8px; }
+pre, #report { white-space: pre-wrap; word-break: break-word; }

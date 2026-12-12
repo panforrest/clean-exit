@@ -1,0 +1,19 @@
+{
+  "name": "clean-exit",
+  "version": "0.1.0",
+  "description": "Fix it before it comes out of your deposit.",
+  "private": true,
+  "type": "module",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch --env-file-if-exists=.env server/index.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "ws": "^8.23.2"
+  }
+}

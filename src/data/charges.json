@@ -1,0 +1,14 @@
+{
+  "_note": "PLACEHOLDER numbers in USD until Jin's real ones arrive. deduction = what a landlord may charge; fix = tenant's cost to fix it first.",
+  "currency": "USD",
+  "types": {
+    "nail_hole": { "label": "Nail holes",       "deduction": 75,  "fix": 12 },
+    "scuff":     { "label": "Wall scuffs",      "deduction": 60,  "fix": 8  },
+    "paint":     { "label": "Paint damage",     "deduction": 250, "fix": 45 },
+    "dead_bulb": { "label": "Dead bulb",        "deduction": 25,  "fix": 4  },
+    "stain":     { "label": "Stain",            "deduction": 150, "fix": 20 },
+    "cleaning":  { "label": "Cleaning needed",  "deduction": 200, "fix": 25 },
+    "breakage":  { "label": "Breakage",         "deduction": 300, "fix": 60 },
+    "other":     { "label": "Other",            "deduction": 100, "fix": 30 }
+  }
+}

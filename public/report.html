@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clean Exit report</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main>
+    <h1>Move-out report</h1>
+    <div id="report">Loading…</div>
+  </main>
+  <script type="module">
+    // TODO(items 4, 5): render items + totals; landlord accepted / still-an-issue buttons.
+    const id = location.pathname.split('/').pop();
+    const res = await fetch(`/api/reports/${id}`);
+    document.getElementById('report').textContent = res.ok ? JSON.stringify(await res.json(), null, 2) : 'Report not found';
+  </script>
+</body>
+</html>
