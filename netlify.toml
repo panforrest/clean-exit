@@ -10,3 +10,10 @@
 
 [server]
   region = "cmh"
+
+# Report pages are static (public/report.html on the CDN); report.js reads the id from the URL.
+# Rewrites win over the server, so /r/<id> never reaches it.
+[[redirects]]
+  from = "/r/*"
+  to = "/report.html"
+  status = 200
