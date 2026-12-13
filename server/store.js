@@ -9,3 +9,10 @@ export function createReport() {
   reports.set(id, report);
   return report;
 }
+
+// Items are appended server-side from validated model output, never taken from the client.
+export function addItems(report, items) {
+  const added = items.map((i) => ({ id: randomBytes(4).toString('hex'), status: 'pending', ...i }));
+  report.items.push(...added);
+  return added;
+}

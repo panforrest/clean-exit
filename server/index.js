@@ -2,8 +2,9 @@ import express from 'express';
 import { createServer } from 'node:http';
 import { WebSocketServer } from 'ws';
 import { fileURLToPath } from 'node:url';
-import { createReport, reports } from './store.js';
-import { priceItem, ISSUE_TYPES } from './charges.js';
+import { createReport, addItems, reports } from './store.js';
+import { priceItem } from './charges.js';
+import { analyzeImage, AnalyzeError } from './analyze.js';
 
 const app = express();
 const PUBLIC = fileURLToPath(new URL('../public', import.meta.url));
@@ -13,10 +14,22 @@ app.use(express.static(PUBLIC));
 
 app.get('/api/health', (_req, res) => res.json({ ok: true, reports: reports.size }));
 
-// TODO(item 2): vision call via Anthropic API; JSON only, constrained to ISSUE_TYPES.
-app.post('/api/analyze', (_req, res) =>
-  res.status(501).json({ error: 'not implemented', issueTypes: ISSUE_TYPES })
-);
+// Body: { image: "data:image/jpeg;base64,...", reportId?: string }
+// -> { items: [{ type, description, confidence, label, deduction, fix }] }
+// With reportId the items are also appended to that report (and get id/status).
+app.post('/api/analyze', async (req, res) => {
+  try {
+    const { image, reportId } = req.body ?? {};
+    const report = reportId === undefined ? null : reports.get(reportId);
+    if (reportId !== undefined && !report) return res.status(404).json({ error: 'report not found' });
+    let items = await analyzeImage(image);
+    if (report) items = addItems(report, items);
+    res.json({ items });
+  } catch (err) {
+    if (!(err instanceof AnalyzeError)) console.error(err);
+    res.status(err.status || 500).json({ error: err instanceof AnalyzeError ? err.message : 'internal error' });
+  }
+});
 
 app.post('/api/reports', (_req, res) => res.status(201).json(createReport()));
 

@@ -1,8 +1,16 @@
-// Client-side resize to ~1600px JPEG (keep ES2021-safe for Safari 16).
+// Upload -> resize -> /api/analyze (items land in a report) -> live results + share link.
+// Keep ES2021-safe for Safari 16.
 const MAX = 1600;
+const $ = (id) => document.getElementById(id);
+const money = (n) => `$${n.toLocaleString()}`;
 
 async function resize(file) {
-  const bmp = await createImageBitmap(file, { imageOrientation: 'from-image' });
+  let bmp;
+  try {
+    bmp = await createImageBitmap(file, { imageOrientation: 'from-image' });
+  } catch {
+    bmp = await createImageBitmap(file); // older Safari: options unsupported
+  }
   const scale = Math.min(1, MAX / Math.max(bmp.width, bmp.height));
   const canvas = document.createElement('canvas');
   canvas.width = Math.round(bmp.width * scale);
@@ -11,13 +19,72 @@ async function resize(file) {
   return canvas.toDataURL('image/jpeg', 0.85);
 }
 
-document.getElementById('photo').addEventListener('change', async (e) => {
-  const thumbs = document.getElementById('thumbs');
-  for (const file of e.target.files) {
-    const dataUrl = await resize(file);
-    const img = new Image();
-    img.src = dataUrl;
-    thumbs.appendChild(img);
-    // TODO(item 2): POST dataUrl to /api/analyze, then add result to the report.
+async function api(path, body) {
+  const res = await fetch(path, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: body ? JSON.stringify(body) : undefined,
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.error || `request failed (${res.status})`);
+  return data;
+}
+
+let reportPromise = null;
+const items = [];
+
+function ensureReport() {
+  // Shared promise so several photos picked at once create only one report.
+  reportPromise ??= api('/api/reports').then((r) => {
+    const url = `${location.origin}/r/${r.id}`;
+    const a = $('link');
+    a.href = url;
+    a.textContent = url;
+    $('share').hidden = false;
+    return r.id;
+  });
+  return reportPromise;
+}
+
+function render() {
+  const list = $('items');
+  list.replaceChildren();
+  for (const i of items) {
+    const li = document.createElement('li');
+    li.textContent = `${i.label}: ${i.description} (deduction ${money(i.deduction)}, fix ${money(i.fix)})`;
+    list.appendChild(li);
   }
+  const deduction = items.reduce((s, i) => s + i.deduction, 0);
+  const fix = items.reduce((s, i) => s + i.fix, 0);
+  $('totals').textContent = items.length
+    ? `Likely deductions ${money(deduction)} vs ${money(fix)} to fix first. Save ${money(deduction - fix)}.`
+    : '';
+}
+
+async function handle(file) {
+  const wrap = document.createElement('div');
+  wrap.className = 'thumb';
+  const img = new Image();
+  const badge = document.createElement('span');
+  badge.textContent = 'Analyzing…';
+  wrap.append(img, badge);
+  $('thumbs').appendChild(wrap);
+  try {
+    const dataUrl = await resize(file);
+    img.src = dataUrl;
+    const id = await ensureReport();
+    const { items: found } = await api('/api/analyze', { image: dataUrl, reportId: id });
+    items.push(...found);
+    badge.textContent = found.length ? `${found.length} issue${found.length > 1 ? 's' : ''}` : 'Looks clean';
+    render();
+  } catch (err) {
+    badge.textContent = err.message;
+    wrap.classList.add('error');
+  }
+}
+
+$('photo').addEventListener('change', async (e) => {
+  const files = [...e.target.files];
+  e.target.value = ''; // allow re-picking the same photo
+  await Promise.all(files.map(handle));
 });
