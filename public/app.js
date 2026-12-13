@@ -122,3 +122,20 @@ showLease();
 // Keep-alive for demos: Netlify Server stops after 5 idle minutes and drops in-memory reports.
 // While this page is open, ping every 4 minutes.
 setInterval(() => fetch('/api/health').catch(() => {}), 4 * 60 * 1000);
+
+// One tap to share: the iOS share sheet (AirDrop, Messages, Copy) where available, else copy.
+$('share-btn').addEventListener('click', async () => {
+  const url = $('link').href;
+  const btn = $('share-btn');
+  try {
+    if (navigator.share) {
+      await navigator.share({ title: 'Clean Exit move-out report', url });
+    } else {
+      await navigator.clipboard.writeText(url);
+      btn.textContent = 'Link copied';
+      setTimeout(() => (btn.textContent = 'Share the link'), 2000);
+    }
+  } catch (err) {
+    if (err?.name !== 'AbortError') btn.textContent = 'Could not share: copy the link below';
+  }
+});
