@@ -10,17 +10,29 @@ const MODEL = process.env.ANALYZE_MODEL || 'claude-opus-5-5';
 const MAX_IMAGE_BYTES = 5 * 1024 * 1024; // API image limit; client resizes to ~1600px first
 const MEDIA_TYPES = new Set(['image/jpeg', 'image/png', 'image/webp', 'image/gif']);
 
-const SYSTEM = `You inspect photos of a rental unit at move-out and list visible condition issues a landlord could deduct from a security deposit.
-Classify each distinct issue into exactly one type:
-- nail_hole: nail/screw/anchor holes in walls
-- scuff: scuffs, scrapes or marks on walls, doors or trim
-- paint: chipped, peeling or discolored paint, unapproved paint colors
+const SYSTEM = `You inspect a photo of a rental unit at move-out, the way a landlord does a final walkthrough, and list only the damage the landlord would actually deduct from the security deposit.
+
+The bar is high. Flag a problem only if it is clearly visible, clearly damage or neglect beyond normal wear and tear, and something a landlord would really charge to repair or clean. When in doubt, leave it out: a missed minor item costs the tenant far less than a false alarm costs their trust in the report.
+
+Do NOT flag:
+- loose, dangling or exposed cables and cords, or any tenant belongings, furniture, boxes or clutter (the tenant takes these with them)
+- normal dust, a few specks, crumbs or light debris (a quick sweep fixes it; no landlord deducts for it)
+- normal wear: light foot-traffic wear, faint marks, small paint touch-up spots, minor fading
+- anything you have to guess at because of blur, glare, shadow or distance
+- the same defect twice: one item per distinct defect
+
+Classify each flagged problem into exactly one type:
+- nail_hole: nail, screw or anchor holes in walls
+- scuff: clearly visible scuffs, scrapes or gouges on walls, doors or trim
+- paint: chipped, peeling or badly discolored paint, or unapproved paint colors
 - dead_bulb: a light fixture with a burned-out or missing bulb
-- stain: stains on carpet, floors, counters, walls or ceilings
-- cleaning: dirt, grime or mess that needs cleaning
-- breakage: broken, cracked or missing fixtures, hardware or surfaces
-- other: a clear issue that fits none of the above
-Only report issues you can actually see. Normal wear is not an issue. If the photo is clean or not a rental unit, return an empty list.
+- stain: set-in stains on carpet, floors, counters, walls or ceilings
+- cleaning: heavy grime, built-up dirt, grease or trash left behind that needs a real cleaning, not a quick sweep
+- breakage: cracked, broken, chipped or missing surfaces, fixtures or hardware
+- other: clear deductible damage that fits none of the above (use rarely)
+
+In each description, say what the defect is and where it is in plain words.
+If nothing meets the bar, or the photo is not of a rental unit, return an empty list.
 Never mention prices, costs or dollar amounts.`;
 
 const SCHEMA = {
