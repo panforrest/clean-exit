@@ -13,12 +13,25 @@ function el(tag, cls, text) {
 
 function card(i) {
   const li = el('li', `card ${i.status}`);
+  if (i.photoUrl) {
+    const a = el('a', 'card-photo-link');
+    a.href = i.photoUrl;
+    a.target = '_blank';
+    a.rel = 'noopener';
+    const img = el('img', 'card-photo');
+    img.src = i.photoUrl;
+    img.alt = `Tenant photo: ${i.label}`;
+    img.loading = 'lazy';
+    a.append(img);
+    li.append(a);
+  }
   li.append(el('strong', '', i.label), el('p', '', i.description));
   if (i.suggestion) li.append(el('p', 'suggest', `Suggested fix: ${i.suggestion}`));
   const meta = el('p', 'meta');
   meta.append(
     el('span', '', `Deduction ${money(i.deduction)}`),
     el('span', '', `Fix ${money(i.fix)}`),
+    ...(i.photoAt ? [el('span', '', `Photo uploaded ${new Date(i.photoAt).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' })}`)] : []),
     el('span', 'status', STATUS[i.status] ?? i.status),
   );
   li.append(meta);

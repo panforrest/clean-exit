@@ -24,7 +24,7 @@ Built solo for **eeg/hack @ Bilt** (Dec 11-13, 2026).
 - **Tenant page** (`public/`): resizes the photo in the browser, sends it to `/api/analyze`, and creates a report at `/api/reports`.
 - **Vision analysis** (`server/analyze.js`): the model returns only the issue type, a short description and a confidence. It never sets a price.
 - **Prices** (`src/data/charges.json`): deductions and fix costs come from this table on the server. **The numbers are placeholders, not market data.**
-- **Landlord review** (`/r/:id`): no login. Each item can be accepted or marked still an issue, and totals update.
+- **Landlord review** (`/r/:id`): no login. Each item shows the tenant's photo as evidence (with the upload time), a suggested fix, and Accept / Still an issue. Totals update. Landlords see the photos tenants upload, and the tenant page says so.
 - **Live updates** (`server/live.js`): a WebSocket pushes report changes to every open copy of the link.
 - **Hosting:** Netlify Server (Node 24, Express + `ws`), static pages served from the CDN, `/r/*` rewritten to the report page.
 
