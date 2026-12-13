@@ -25,3 +25,8 @@ pre, #report { white-space: pre-wrap; word-break: break-word; }
 .card .meta { display: flex; flex-wrap: wrap; gap: .5rem 1rem; font-size: 13px; color: #444; }
 .card .status { font-weight: 600; margin-left: auto; }
 #copy { width: 100%; border: 0; font: inherit; margin-top: 1rem; }
+.actions { display: flex; gap: 8px; margin-top: .5rem; }
+.act { flex: 1; padding: .6rem; font: inherit; border: 1px solid #999; background: #fff; border-radius: 8px; }
+.act.accepted[aria-pressed="true"] { background: #1b873f; border-color: #1b873f; color: #fff; }
+.act.issue[aria-pressed="true"] { background: #b00020; border-color: #b00020; color: #fff; }
+.act:disabled { opacity: .6; }

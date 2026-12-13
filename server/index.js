@@ -33,16 +33,34 @@ app.post('/api/analyze', async (req, res) => {
 
 app.post('/api/reports', (_req, res) => res.status(201).json(createReport()));
 
+const STATUSES = ['accepted', 'issue'];
+
+// Accepted items are settled, so they drop out of every total; pending and "still an issue" count.
+function reportView(report) {
+  const items = report.items.map((i) => ({ ...i, ...priceItem(i.type) }));
+  const open = items.filter((i) => i.status !== 'accepted');
+  const deduction = open.reduce((n, i) => n + i.deduction, 0);
+  const fix = open.reduce((n, i) => n + i.fix, 0);
+  const totals = { count: items.length, open: open.length, deduction, fix, savings: deduction - fix };
+  return { ...report, items, totals };
+}
+
 app.get('/api/reports/:id', (req, res) => {
   const report = reports.get(req.params.id);
   if (!report) return res.status(404).json({ error: 'not found' });
-  const items = report.items.map((i) => ({ ...i, ...priceItem(i.type) }));
-  const deduction = items.reduce((n, i) => n + i.deduction, 0);
-  const fix = items.reduce((n, i) => n + i.fix, 0);
-  res.json({ ...report, items, totals: { count: items.length, deduction, fix, savings: deduction - fix } });
+  res.json(reportView(report));
 });
 
-// TODO(item 5): PATCH /api/reports/:id/items/:itemId  { status: 'accepted' | 'issue' }
+// Landlord review: no login, the unguessable link is the only access control.
+app.patch('/api/reports/:id/items/:itemId', (req, res) => {
+  const report = reports.get(req.params.id);
+  const item = report?.items.find((i) => i.id === req.params.itemId);
+  if (!item) return res.status(404).json({ error: 'not found' });
+  const status = req.body?.status;
+  if (!STATUSES.includes(status)) return res.status(400).json({ error: `status must be one of ${STATUSES.join(', ')}` });
+  item.status = status;
+  res.json(reportView(report));
+});
 
 app.get('/r/:id', (_req, res) => res.sendFile(`${PUBLIC}/report.html`));
 
