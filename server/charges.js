@@ -1,8 +1,7 @@
-import { readFileSync } from 'node:fs';
+// Imported (not read from disk) so the Netlify bundler ships it with the server.
+import charges from '../src/data/charges.json' with { type: 'json' };
 
-export const charges = JSON.parse(
-  readFileSync(new URL('../src/data/charges.json', import.meta.url), 'utf8')
-);
+export { charges };
 export const ISSUE_TYPES = Object.keys(charges.types);
 
 // Prices come from charges.json only; the vision model never prices anything.

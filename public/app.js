@@ -118,3 +118,7 @@ async function showLease() {
   }
 }
 showLease();
+
+// Keep-alive for demos: Netlify Server stops after 5 idle minutes and drops in-memory reports.
+// While this page is open, ping every 4 minutes.
+setInterval(() => fetch('/api/health').catch(() => {}), 4 * 60 * 1000);

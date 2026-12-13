@@ -1,3 +1,12 @@
-# TODO: confirm Netlify Server config/start command once deploying (item 6).
+# Static files in public/ are served from the CDN; everything else (/api/*, /r/:id, /ws) reaches
+# Netlify Server at netlify/server/index.mjs. In-memory state resets when the instance stops
+# (5 idle minutes) or is replaced (8 hours).
 [build]
   publish = "public"
+
+[build.environment]
+  # Netlify Server requires Node.js 24 or later.
+  NODE_VERSION = "24"
+
+[server]
+  region = "cmh"

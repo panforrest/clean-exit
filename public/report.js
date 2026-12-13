@@ -109,3 +109,6 @@ $('copy').addEventListener('click', async () => {
 });
 
 load();
+
+// Keep-alive for demos (see app.js); also covers a second screen left open without a socket.
+setInterval(() => fetch('/api/health').catch(() => {}), 4 * 60 * 1000);

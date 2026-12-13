@@ -62,6 +62,7 @@ export function attachLive(server, reportView) {
       ws.ping();
     }
   }, 25_000);
+  heartbeat.unref(); // never keep the process alive on its own
   wss.on('close', () => clearInterval(heartbeat));
   return wss;
 }
