@@ -51,7 +51,7 @@ function render() {
   list.replaceChildren();
   for (const i of items) {
     const li = document.createElement('li');
-    li.textContent = `${i.label}: ${i.description} (deduction ${money(i.deduction)}, fix ${money(i.fix)})`;
+    li.textContent = `${i.label}: ${i.description} (deduction ${money(i.deduction)}, fix ${money(i.fix)})` + (i.suggestion ? ` Suggested fix: ${i.suggestion}` : '');
     list.appendChild(li);
   }
   const deduction = items.reduce((s, i) => s + i.deduction, 0);

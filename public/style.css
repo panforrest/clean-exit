@@ -36,3 +36,5 @@ pre, #report { white-space: pre-wrap; word-break: break-word; }
 .status-row { display: flex; justify-content: space-between; align-items: baseline; }
 .live { color: #1b873f; font-size: 13px; font-weight: 600; }
 .analyzing { color: #555; font-style: italic; min-height: 1.4em; margin: 0; }
+
+.card .suggest { font-size: 13px; color: #1b5e20; background: #f1f8f2; border-radius: 8px; padding: .4rem .55rem; }

@@ -2,13 +2,53 @@
   "_note": "PLACEHOLDER numbers in USD until Jin's real ones arrive. deduction = what a landlord may charge; fix = tenant's cost to fix it first.",
   "currency": "USD",
   "types": {
-    "nail_hole": { "label": "Nail holes",       "deduction": 75,  "fix": 12 },
-    "scuff":     { "label": "Wall scuffs",      "deduction": 60,  "fix": 8  },
-    "paint":     { "label": "Paint damage",     "deduction": 250, "fix": 45 },
-    "dead_bulb": { "label": "Dead bulb",        "deduction": 25,  "fix": 4  },
-    "stain":     { "label": "Stain",            "deduction": 150, "fix": 20 },
-    "cleaning":  { "label": "Cleaning needed",  "deduction": 200, "fix": 25 },
-    "breakage":  { "label": "Breakage",         "deduction": 300, "fix": 60 },
-    "other":     { "label": "Other",            "deduction": 100, "fix": 30 }
+    "nail_hole": {
+      "label": "Nail holes",
+      "deduction": 75,
+      "fix": 12,
+      "suggestion": "Fill with spackle, let it dry, sand smooth, then touch up with matching paint."
+    },
+    "scuff": {
+      "label": "Wall scuffs",
+      "deduction": 60,
+      "fix": 8,
+      "suggestion": "Wipe with a damp melamine sponge; touch up with matching paint if the mark stays."
+    },
+    "paint": {
+      "label": "Paint damage",
+      "deduction": 250,
+      "fix": 45,
+      "suggestion": "Patch and sand the area, then repaint the wall section in the original color."
+    },
+    "dead_bulb": {
+      "label": "Dead bulb",
+      "deduction": 25,
+      "fix": 4,
+      "suggestion": "Replace it with a bulb of the same base type and wattage."
+    },
+    "stain": {
+      "label": "Stain",
+      "deduction": 150,
+      "fix": 20,
+      "suggestion": "Treat with a cleaner suited to the surface; use stain-blocking primer and paint if it stays."
+    },
+    "cleaning": {
+      "label": "Cleaning needed",
+      "deduction": 200,
+      "fix": 25,
+      "suggestion": "Clean the surfaces and fixtures and remove all belongings."
+    },
+    "breakage": {
+      "label": "Breakage",
+      "deduction": 300,
+      "fix": 60,
+      "suggestion": "Repair or replace the broken part. Keep the receipt and take before and after photos."
+    },
+    "other": {
+      "label": "Other",
+      "deduction": 100,
+      "fix": 30,
+      "suggestion": "Fix it if you can, and take before and after photos."
+    }
   }
 }

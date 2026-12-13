@@ -7,5 +7,5 @@ export const ISSUE_TYPES = Object.keys(charges.types);
 // Prices come from charges.json only; the vision model never prices anything.
 export function priceItem(type) {
   const t = charges.types[type] ?? charges.types.other;
-  return { label: t.label, deduction: t.deduction, fix: t.fix };
+  return { label: t.label, deduction: t.deduction, fix: t.fix, suggestion: t.suggestion };
 }

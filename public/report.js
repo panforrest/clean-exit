@@ -14,6 +14,7 @@ function el(tag, cls, text) {
 function card(i) {
   const li = el('li', `card ${i.status}`);
   li.append(el('strong', '', i.label), el('p', '', i.description));
+  if (i.suggestion) li.append(el('p', 'suggest', `Suggested fix: ${i.suggestion}`));
   const meta = el('p', 'meta');
   meta.append(
     el('span', '', `Deduction ${money(i.deduction)}`),
