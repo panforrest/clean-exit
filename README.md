@@ -43,8 +43,8 @@ Clean Exit was shaped by two people who deal with move-out deposits for a living
 
 | | Business | Contact | Role | Evidence |
 |---|---|---|---|---|
-| 1 | Serene Powers Real Estate LLC (The Powers Team), Long Island City, NY | Jitender "Jin" Thakur ([agent profile](https://www.serenepowers.com/agents/jitender-thakur/)) | NYS licensed real estate salesperson | WhatsApp conversation, Dec 13, 2026. He agreed to be quoted ("YES quote"). |
-| 2 | Independent NYC landlord (several apartments), no company | Brian Xu | Independent owner / landlord | WeChat conversation, Dec 12-13, 2026, including a phone call. He gave verbal permission to be quoted. |
+| 1 | Serene Powers Real Estate LLC (The Powers Team), Long Island City, NY | Jitender "Jin" Thakur ([agent profile](https://www.serenepowers.com/agents/jitender-thakur/)) | NYS licensed real estate salesperson | [WhatsApp conversation](https://drive.google.com/file/d/187PlRZJKeQRE1wET4ugJ9ENKsORp0aBn/view?usp=sharing), Dec 13, 2026. He agreed to be quoted ("YES quote"). |
+| 2 | Independent NYC landlord (several apartments), no company | Brian Xu | Independent owner / landlord | [WeChat conversation](https://drive.google.com/file/d/1Zv4moqoFCyBJmWMuOy34wXndGhcTw3Fi/view?usp=sharing), Dec 12-13, 2026, including a phone call. He gave verbal permission to be quoted. |
 
 **What Jin (agent side) told us**
 - Move-out painting, cleaning and other breakage are deducted from the security deposit, and the bills go to the tenant.
