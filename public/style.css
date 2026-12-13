@@ -30,3 +30,6 @@ pre, #report { white-space: pre-wrap; word-break: break-word; }
 .act.accepted[aria-pressed="true"] { background: #1b873f; border-color: #1b873f; color: #fff; }
 .act.issue[aria-pressed="true"] { background: #b00020; border-color: #b00020; color: #fff; }
 .act:disabled { opacity: .6; }
+.lease { background: #fff; border: 1px solid #ddd; border-radius: 12px; padding: .75rem 1rem; margin-bottom: 1rem; display: flex; align-items: baseline; gap: .5rem; flex-wrap: wrap; }
+.lease span { font-size: 1.5rem; font-weight: 700; }
+.lease small { color: #555; }

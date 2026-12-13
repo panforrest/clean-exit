@@ -88,3 +88,33 @@ $('photo').addEventListener('change', async (e) => {
   e.target.value = ''; // allow re-picking the same photo
   await Promise.all(files.map(handle));
 });
+
+// Lease countdown (tenant view only; the shared /r/:id link never shows lease data).
+function daysUntil(dateOnly) {
+  const [y, m, d] = dateOnly.split('-').map(Number);
+  const end = new Date(y, m - 1, d); // local midnight on the end date
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  return Math.round((end - today) / 86400000);
+}
+
+async function showLease() {
+  try {
+    const lease = await (await fetch('/api/lease')).json();
+    if (!lease.available) return;
+    let endDate = lease.endDate;
+    if (lease.demo) {
+      const d = new Date();
+      d.setDate(d.getDate() + lease.daysLeft);
+      endDate = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+    const days = daysUntil(endDate);
+    const when = new Date(`${endDate}T00:00:00`).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
+    $('lease-days').textContent = days > 1 ? `${days} days` : days === 1 ? '1 day' : days === 0 ? 'Today' : 'Ended';
+    $('lease-label').textContent = `${days >= 0 ? 'until your lease ends' : 'Lease ended'} on ${when}${lease.demo ? ' · demo data' : ''}`;
+    $('lease').hidden = false;
+  } catch {
+    // Countdown is optional; never block uploads on it.
+  }
+}
+showLease();

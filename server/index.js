@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { createReport, addItems, reports } from './store.js';
 import { priceItem } from './charges.js';
 import { analyzeImage, AnalyzeError } from './analyze.js';
+import { getLease } from './bilt.js';
 
 const app = express();
 const PUBLIC = fileURLToPath(new URL('../public', import.meta.url));
@@ -30,6 +31,9 @@ app.post('/api/analyze', async (req, res) => {
     res.status(err.status || 500).json({ error: err instanceof AnalyzeError ? err.message : 'internal error' });
   }
 });
+
+// Tenant view only. Returns just the end date (synthetic in demo mode), never other lease data.
+app.get('/api/lease', async (_req, res) => res.json(await getLease()));
 
 app.post('/api/reports', (_req, res) => res.status(201).json(createReport()));
 
