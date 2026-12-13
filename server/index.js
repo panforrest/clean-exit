@@ -1,11 +1,11 @@
 import express from 'express';
 import { createServer } from 'node:http';
-import { WebSocketServer } from 'ws';
 import { fileURLToPath } from 'node:url';
 import { createReport, addItems, reports } from './store.js';
 import { priceItem } from './charges.js';
 import { analyzeImage, AnalyzeError } from './analyze.js';
 import { getLease } from './bilt.js';
+import { attachLive, publishReport, analyzing } from './live.js';
 
 const app = express();
 const PUBLIC = fileURLToPath(new URL('../public', import.meta.url));
@@ -23,9 +23,15 @@ app.post('/api/analyze', async (req, res) => {
     const { image, reportId } = req.body ?? {};
     const report = reportId === undefined ? null : reports.get(reportId);
     if (reportId !== undefined && !report) return res.status(404).json({ error: 'report not found' });
-    let items = await analyzeImage(image);
-    if (report) items = addItems(report, items);
-    res.json({ items });
+    if (!report) return res.json({ items: await analyzeImage(image) });
+    analyzing(reportId, +1);
+    try {
+      const items = addItems(report, await analyzeImage(image));
+      res.json({ items });
+    } finally {
+      analyzing(reportId, -1);
+      publishReport(reportId);
+    }
   } catch (err) {
     if (!(err instanceof AnalyzeError)) console.error(err);
     res.status(err.status || 500).json({ error: err instanceof AnalyzeError ? err.message : 'internal error' });
@@ -63,6 +69,7 @@ app.patch('/api/reports/:id/items/:itemId', (req, res) => {
   const status = req.body?.status;
   if (!STATUSES.includes(status)) return res.status(400).json({ error: `status must be one of ${STATUSES.join(', ')}` });
   item.status = status;
+  publishReport(report.id);
   res.json(reportView(report));
 });
 
@@ -70,9 +77,7 @@ app.get('/r/:id', (_req, res) => res.sendFile(`${PUBLIC}/report.html`));
 
 const server = createServer(app);
 
-// TODO(item 7): live second screen. Clients subscribe per report id.
-const wss = new WebSocketServer({ server, path: '/ws' });
-wss.on('connection', (ws) => ws.send(JSON.stringify({ type: 'hello' })));
+attachLive(server, reportView);
 
 const port = process.env.PORT || 8888;
 server.listen(port, () => console.log(`clean-exit listening on :${port}`));

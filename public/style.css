@@ -33,3 +33,6 @@ pre, #report { white-space: pre-wrap; word-break: break-word; }
 .lease { background: #fff; border: 1px solid #ddd; border-radius: 12px; padding: .75rem 1rem; margin-bottom: 1rem; display: flex; align-items: baseline; gap: .5rem; flex-wrap: wrap; }
 .lease span { font-size: 1.5rem; font-weight: 700; }
 .lease small { color: #555; }
+.status-row { display: flex; justify-content: space-between; align-items: baseline; }
+.live { color: #1b873f; font-size: 13px; font-weight: 600; }
+.analyzing { color: #555; font-style: italic; min-height: 1.4em; margin: 0; }

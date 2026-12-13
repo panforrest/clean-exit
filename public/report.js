@@ -55,6 +55,32 @@ async function load() {
     return;
   }
   draw(await res.json());
+  connect();
+}
+
+// Live updates: a second screen builds the report as photos arrive, and landlord responses show up
+// on every open copy of the link. Falls back silently to the loaded snapshot if sockets fail.
+let retry = 0;
+function connect() {
+  const proto = location.protocol === 'https:' ? 'wss' : 'ws';
+  const ws = new WebSocket(`${proto}://${location.host}/ws?report=${encodeURIComponent(id)}`);
+  ws.onopen = () => {
+    retry = 0;
+    $('live').textContent = '● Live';
+  };
+  ws.onmessage = (e) => {
+    const msg = JSON.parse(e.data);
+    if (msg.type === 'report') draw(msg.report);
+    if (msg.type === 'analyzing') {
+      $('analyzing').textContent = msg.pending ? `Analyzing ${msg.pending} photo${msg.pending > 1 ? 's' : ''}…` : '';
+    }
+  };
+  ws.onclose = (e) => {
+    $('live').textContent = '';
+    if (e.code === 4404) return; // report gone (server restarted); nothing to reconnect to
+    retry = Math.min(retry + 1, 5);
+    setTimeout(connect, 1000 * 2 ** retry);
+  };
 }
 
 function draw({ items, totals }) {
