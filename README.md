@@ -43,7 +43,7 @@ Clean Exit was shaped by two people who deal with move-out deposits for a living
 
 | | Business | Contact | Role | Evidence |
 |---|---|---|---|---|
-| 1 | Serene Powers Real Estate LLC (The Powers Team), Long Island City, NY | Jitender "Jin" Thakur | NYS licensed real estate salesperson | WhatsApp conversation, Dec 13, 2026. He agreed to be quoted ("YES quote"). |
+| 1 | Serene Powers Real Estate LLC (The Powers Team), Long Island City, NY | Jitender "Jin" Thakur ([agent profile](https://www.serenepowers.com/agents/jitender-thakur/)) | NYS licensed real estate salesperson | WhatsApp conversation, Dec 13, 2026. He agreed to be quoted ("YES quote"). |
 | 2 | Independent NYC landlord (several apartments), no company | Brian Xu | Independent owner / landlord | WeChat conversation, Dec 12-13, 2026, including a phone call. He gave verbal permission to be quoted. |
 
 **What Jin (agent side) told us**
