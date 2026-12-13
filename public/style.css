@@ -8,6 +8,20 @@ main { max-width: 480px; margin: 0 auto; padding: 1rem; }
 #thumbs .thumb span { position: absolute; left: 4px; right: 4px; bottom: 4px; font-size: 11px; padding: 2px 4px; background: rgba(0,0,0,.7); color: #fff; border-radius: 4px; }
 #thumbs .thumb.error span { background: #b00020; }
 #link { word-break: break-all; }
-#items { padding-left: 1.2rem; }
+#items:not(.cards) { padding-left: 1.2rem; }
 #totals { font-weight: 600; }
 pre, #report { white-space: pre-wrap; word-break: break-word; }
+.summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 1rem 0; }
+.summary div { background: #fff; border: 1px solid #ddd; border-radius: 12px; padding: .75rem .5rem; text-align: center; }
+.summary span { display: block; font-size: 1.25rem; font-weight: 700; }
+.summary small { color: #555; font-size: 11px; }
+.summary .save { background: #111; color: #fff; border-color: #111; }
+.summary .save small { color: #ccc; }
+.cards { list-style: none; padding: 0; display: grid; gap: 8px; }
+.card { background: #fff; border: 1px solid #ddd; border-left: 4px solid #999; border-radius: 12px; padding: .75rem; }
+.card.accepted { border-left-color: #1b873f; }
+.card.issue { border-left-color: #b00020; }
+.card p { margin: .25rem 0; }
+.card .meta { display: flex; flex-wrap: wrap; gap: .5rem 1rem; font-size: 13px; color: #444; }
+.card .status { font-weight: 600; margin-left: auto; }
+#copy { width: 100%; border: 0; font: inherit; margin-top: 1rem; }

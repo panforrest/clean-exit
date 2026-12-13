@@ -9,13 +9,16 @@
 <body>
   <main>
     <h1>Move-out report</h1>
-    <div id="report">Loading…</div>
+    <p class="tag">Fix it before it comes out of your deposit.</p>
+    <p id="state">Loading…</p>
+    <section id="summary" class="summary" hidden>
+      <div><span id="t-deduction"></span><small>Likely deductions</small></div>
+      <div><span id="t-fix"></span><small>Cost to fix first</small></div>
+      <div class="save"><span id="t-savings"></span><small>You could save</small></div>
+    </section>
+    <ul id="items" class="cards"></ul>
+    <button id="copy" class="btn" hidden>Copy share link</button>
   </main>
-  <script type="module">
-    // TODO(items 4, 5): render items + totals; landlord accepted / still-an-issue buttons.
-    const id = location.pathname.split('/').pop();
-    const res = await fetch(`/api/reports/${id}`);
-    document.getElementById('report').textContent = res.ok ? JSON.stringify(await res.json(), null, 2) : 'Report not found';
-  </script>
+  <script type="module" src="/report.js"></script>
 </body>
 </html>

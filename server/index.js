@@ -37,7 +37,9 @@ app.get('/api/reports/:id', (req, res) => {
   const report = reports.get(req.params.id);
   if (!report) return res.status(404).json({ error: 'not found' });
   const items = report.items.map((i) => ({ ...i, ...priceItem(i.type) }));
-  res.json({ ...report, items });
+  const deduction = items.reduce((n, i) => n + i.deduction, 0);
+  const fix = items.reduce((n, i) => n + i.fix, 0);
+  res.json({ ...report, items, totals: { count: items.length, deduction, fix, savings: deduction - fix } });
 });
 
 // TODO(item 5): PATCH /api/reports/:id/items/:itemId  { status: 'accepted' | 'issue' }
