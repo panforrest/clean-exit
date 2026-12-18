@@ -9,6 +9,7 @@ Built solo for **eeg/hack @ Bilt** (Dec 11-13, 2026).
 - **Live demo:** https://clean-exit-744.netlify.app
 - **Demo video (2:56):** https://drive.google.com/file/d/1IjtoEu06--ur-S-LWXK9nznqPsYDD0gj/view?usp=sharing
 - **Tracks:** Bilt, Peri (Forward Deployed Challenge), Netlify
+- **Selected as a finalist** for the Forward Deployed Challenge (Peri) track, and presented this solo project to the judges.
 
 > Reports are held in server memory, so they disappear when the site restarts or is redeployed. If you open an old report link and it says "not found", upload a fresh photo on the home page.
 
