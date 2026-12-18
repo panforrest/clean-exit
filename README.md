@@ -11,6 +11,10 @@ Built solo for **eeg/hack @ Bilt** (Dec 11-13, 2026).
 - **Tracks:** Bilt, Peri (Forward Deployed Challenge), Netlify
 - **Selected as a finalist** for the Forward Deployed Challenge (Peri) track, and presented this solo project to the judges.
 
+  ![eeg/hack finalist judging schedule: Clean Exit, Peri track, slot 8](docs/finalist-selection.png)
+  <br><sub>Finalist judging schedule, cropped to this project's slot.</sub>
+
+
 > Reports are held in server memory, so they disappear when the site restarts or is redeployed. If you open an old report link and it says "not found", upload a fresh photo on the home page.
 
 ## Try it in 60 seconds
